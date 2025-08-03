@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jahnavi S | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --text: #f8fafc;
+      --primary: #38bdf8;
+      --accent: #f472b6;
+      --glass: rgba(255, 255, 255, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      position: relative;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.9);
+      display: flex;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    main section {
+      padding: 6rem 2rem;
+      min-height: 60vh;
+      scroll-margin-top: 100px; /* Adjust based on your header height */
+    }
+
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .hero img:hover {
+      transform: rotate(3deg) scale(1.05);
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .typing-text {
+      width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid var(--accent);
+      font-size: 3rem;
+      font-weight: 700;
+      animation: typing 3s steps(30, end) forwards, blink 0.7s infinite;
+    }
+
+    .name-highlight {
+      color: var(--accent);  /* Change to any custom color if needed */
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 24ch; } /* Adjust to total characters in "Hello, I'm Jahnavi S" */
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: transparent; }
+      50% { border-color: var(--accent); }
+    }
+
+
+    .btn {
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 30px;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+    }
+
+    .socials a {
+      margin: 0 0.5rem;
+      color: var(--text);
+      font-size: 1.4rem;
+    }
+
+    .socials a:hover {
+      color: var(--primary);
+    }
+
+    section h3 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .about, .skills, .projects, .contact {
+      max-width: 900px;
+      margin: 0 auto 5rem auto;
+      background: var(--glass);
+      border-radius: 16px;
+      padding: 2.5rem;
+      backdrop-filter: blur(12px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .about p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    .skills-bar {
+      margin-bottom: 1.5rem;
+    }
+
+    .skills-bar span {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.1);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      animation: fillSkill 2s ease forwards;
+    }
+
+    @keyframes fillSkill {
+      to { width: var(--fill); }
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--glass);
+      padding: 1rem;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      transform: scale(1.02);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .contact input, .contact textarea {
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: none;
+      background: #1e293b;
+      color: white;
+    }
+
+    .contact input:focus, .contact textarea:focus {
+      outline: 2px solid var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #94a3b8;
+      z-index: 1;
+      position: relative;
+    }
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      z-index: 0;
+    }
+
+    .blob {
+      position: absolute;
+      top: -100px;
+      right: -80px;
+      width: 250px;
+      height: 250px;
+      background: var(--accent);
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      animation: blobAnim 10s infinite ease-in-out alternate;
+    }
+
+    @keyframes blobAnim {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-50px, 50px) scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+
+  <header>
+    <h1>Jahnavi S🌈</h1>
+    <ul class="nav-links">
+      <li><a href="#home">🏠 Home</a></li>
+      <li><a href="#about">👩‍💻 About</a></li>
+      <li><a href="#skills">🛠️ Skills</a></li>
+      <li><a href="#projects">💡 Projects</a></li>
+      <li><a href="#contact">✉️ Contact</a></li>
+    </ul>
+
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="blob"></div>
+      <img src="images/jahnavi.jpg" alt="Jahnavi Photo"/>
+      <h2 class="typing-text">
+        Hello, I'm <span class="name-highlight">Jahnavi S</span>
+      </h2>
+      <p>Final-year B.E. Computer Science student | Full-stack & AI Developer | Passionate about building real-world solutions.</p>
+      <a href="resume/Jahnavi_Resume.pdf" class="btn" download>Download Resume</a>
+      <div class="socials">
+        <a href="https://github.com/jahnavis0602"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/jahnavis062"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:jahnavis062@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h3>About Me 👩‍💻</h3>
+      <p>
+        I am a passionate and enthusiastic Computer Science student from Hassan, Karnataka, currently pursuing my B.E. in Computer Science. I have consistently achieved academic excellence and have actively participated in technical events, including Hackathons and project presentations. 
+        <br><br>
+        I specialize in full-stack web development, AI/ML projects, and cloud-integrated applications. I have built real-world solutions such as multilingual voice-enabled telemedicine platforms and food-to-recipe recognition systems. My goal is to continue learning cutting-edge technologies and contribute to meaningful projects.
+      </p>
+    </section>
+
+    <section id="skills" class="skills">
+      <h3>Skills 🛠️</h3>
+      <div class="skills-bar">
+        <span><label>HTML & CSS</label><label>90%</label></span>
+        <div class="bar"><div class="bar-fill" style="--fill:90%"></div></div>
+      </div>
+      <div class="skills-bar">
+        <span><label>JavaScript</label><label>85%</label></span>
+        <div class="bar"><div class="bar-fill" style="--fill:85%"></div></div>
+      </div>
+      <div class="skills-bar">
+        <span><label>React</label><label>80%</label></span>
+        <div class="bar"><div class="bar-fill" style="--fill:80%"></div></div>
+      </div>
+      <div class="skills-bar">
+        <span><label>Python & Flask</label><label>75%</label></span>
+        <div class="bar"><div class="bar-fill" style="--fill:75%"></div></div>
+      </div>
+      <div class="skills-bar">
+        <span><label>Firebase</label><label>70%</label></span>
+        <div class="bar"><div class="bar-fill" style="--fill:70%"></div></div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <h3>Projects 💡</h3>
+        <div class="projects-grid">
+
+        <div class="project-card">
+          <img src="images/voicecare.png" alt="VoiceCare Screenshot" class="project-img"/>
+          <h4>VoiceCare</h4>
+          <p>Voice-enabled multilingual telemedicine platform using React, Firebase & Dwani.ai</p>
+          <button class="btn" onclick="openModal('modalVoiceCare')">View More</button>
+        </div>
+
+
+        <div class="project-card">
+          <img src="images/recipe.jpeg" alt="Food Recipe Project" class="project-img"/>
+          <h4>Food-Image-to-Recipe</h4>
+          <p>Built a model that predicts Indian recipes from food images using CNN</p>
+          <button class="btn" onclick="openModal('modalRecipe')">View More</button>
+        </div>
+
+
+        <div class="project-card">
+            <img src="images/hallticket.jpeg" alt="Hall Ticket Project" class="project-img"/>
+            <h4>QR Hall Ticket Generator</h4>
+            <p>Web app using Flask + MySQL to generate hall tickets with QR code</p>
+            <button class="btn" onclick="openModal('modalHallTicket')">View More</button>
+        </div>
+
+        <div class="project-card">
+            <img src="images/travel.jpeg" alt="Travel Builder Project" class="project-img"/>
+            <h4>Personalized Travel Itinerary Builder</h4>
+            <p>AI-powered travel planner with itinerary customization and preference-based suggestions.</p>
+            <button class="btn" onclick="openModal('modalItinerary')">View More</button>
+        </div>
+
+        </div>
+
+    </section>
+
+    <section id="contact" class="contact">
+      <h3>Contact Me ✉️ </h3>
+      <form id="contact-form">
+        <input type="text" name="name" placeholder="Your Name" required/>
+        <input type="email" name="email" placeholder="Your Email" required/>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Jahnavi S | All rights reserved.</p>
+  </footer>
+
+  <!-- Particle.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 60 },
+        color: { value: "#ffffff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5 },
+        size: { value: 3 },
+        line_linked: {
+          enable: true,
+          distance: 120,
+          color: "#ffffff",
+          opacity: 0.4,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 2,
+          direction: "none",
+          out_mode: "out"
+        }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: {
+          onhover: { enable: true, mode: "grab" },
+          onclick: { enable: true, mode: "push" }
+        },
+        modes: {
+          grab: { distance: 150, line_linked: { opacity: 0.5 } },
+          push: { particles_nb: 4 }
+        }
+      },
+      retina_detect: true
+    });
+  </script>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("zf0KoE87-C3aykWTU"); // Your Public Key
+    })();
+
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      emailjs.sendForm('service_fngx48f', 'template_lxp3v12', this)
+        .then(() => {
+          alert("Message sent successfully!");
+          this.reset();
+        }, (err) => {
+          console.error(err);
+          alert("Failed to send message.");
+        });
+    });
+  </script>
+<script>
+  function openModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+      modal.style.display = 'flex';
+    }
+  }
+
+  function closeModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+      modal.style.display = 'none';
+    }
+  }
+
+  window.onclick = function(e) {
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+  };
+</script>
+</body>
+</html>
